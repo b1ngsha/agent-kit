@@ -149,7 +149,7 @@ my-project/
 <details>
 <summary>安装行为、Agent 安装 prompt 与更新细节</summary>
 
-安装器处理 `~/.agents/skills/`、`~/.claude/skills/`、`~/.cursor/skills/` 和 `~/.codex/skills/`，仅在对应 Agent 的父目录已存在时创建目标目录。没有可用 Agent 目录时，安装和预览会报错；悬空的目标目录软链接需先修复，再运行安装器。
+安装器处理 `~/.agents/skills/`、`~/.claude/skills/`、`~/.cursor/skills/`、`~/.codex/skills/` 和 `~/.gemini/config/skills/`，仅在对应 Agent 的父目录已存在时创建目标目录。没有可用 Agent 目录时，安装和预览会报错；悬空的目标目录软链接需先修复，再运行安装器。
 
 - 自有 skills 优先于同名 vendor skills；有 allowlist 的 vendor 按名单筛选，没有 allowlist 的 vendor 全量收录。
 - `npx skills` 锁文件中记录的副本继续由 npx 管理，其他 Agent 优先链接到 `~/.agents/skills/<name>`。锁文件由 Bash 解析，支持嵌套对象、数组与常规字符串转义；当前不支持 `\uXXXX` 转义，技能名限 ASCII 字母或数字开头、后接字母数字及 `._-`，嵌套最多 128 层。遇到不支持的内容会停止，不会按空锁继续安装。

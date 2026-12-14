@@ -46,6 +46,7 @@ TARGETS=(
   "$HOME/.claude/skills"
   "$HOME/.cursor/skills"
   "$HOME/.codex/skills"
+  "$HOME/.gemini/config/skills"
 )
 LOCK_HELD=0
 STATE_TEMP=""
