@@ -48,7 +48,7 @@ Gin 需要 Go；React 需要 pnpm，Django 需要 uv（可自动准备 Python 3.
 ### 自有 skills
 
 - **[find-simplifications](skills/find-simplifications/)**：扫描死代码、重复和过度设计，提出可落地的简化方案。
-- **[release-tag](skills/release-tag/)**：分析 diff、选择版本、生成 changelog，并交互式完成 tag 与推送。
+- **[release](skills/release/)**：盘点远端状态与版本文件、生成 Release Notes 与飞书发布公告、对过 CI 的提交打 tag 并发布 Release，最后远端回读验收。
 
 <details>
 <summary>查看 Kami 的使用说明</summary>
@@ -149,7 +149,7 @@ my-project/
 <details>
 <summary>安装行为、Agent 安装 prompt 与更新细节</summary>
 
-安装器处理 `~/.agents/skills/`、`~/.claude/skills/`、`~/.cursor/skills/` 和 `~/.codex/skills/`，仅在对应 Agent 的父目录已存在时创建目标目录。没有可用 Agent 目录时，安装和预览会报错；悬空的目标目录软链接需先修复，再运行安装器。
+安装器处理 `~/.agents/skills/`、`~/.claude/skills/`、`~/.cursor/skills/`、`~/.codex/skills/` 和 `~/.gemini/config/skills/`，仅在对应 Agent 的父目录已存在时创建目标目录。没有可用 Agent 目录时，安装和预览会报错；悬空的目标目录软链接需先修复，再运行安装器。
 
 - 自有 skills 优先于同名 vendor skills；有 allowlist 的 vendor 按名单筛选，没有 allowlist 的 vendor 全量收录。
 - `npx skills` 锁文件中记录的副本继续由 npx 管理，其他 Agent 优先链接到 `~/.agents/skills/<name>`。锁文件由 Bash 解析，支持嵌套对象、数组与常规字符串转义；当前不支持 `\uXXXX` 转义，技能名限 ASCII 字母或数字开头、后接字母数字及 `._-`，嵌套最多 128 层。遇到不支持的内容会停止，不会按空锁继续安装。
