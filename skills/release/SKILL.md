@@ -33,16 +33,16 @@ Keep the working tree untouched throughout this step.
 
 ## Step 2: Propose & Draft (`dry plan`)
 
-1. Inspect the change set (`git log` and `git diff --stat`, plus key file diffs where subjects are vague) and derive the semantic version bump from actual user-facing impact:
+1. Inspect the change set (`git log` and `git diff --stat`, plus key file diffs where subjects are vague) and derive the version bump from actual contract and user-facing impact (rather than commit-type prefixes alone):
 
-   | Bump | Trigger |
-   | --- | --- |
-   | `major` (`x.0.0`) | Breaking API, wire-header, config, CLI, or schema changes; removed user-facing capabilities |
-   | `minor` (`x.y.0`) | Backward-compatible new features, endpoints, packages, or capabilities |
-   | `patch` (`x.y.z`) | Bug fixes, refactors, performance, tests, docs, or build/CI maintenance |
-   | Initial release | Default to `v0.1.0` (first usable pre-1.0) or `v1.0.0` (committed stable contract); explain choice |
+   | Bump | `1.x+` trigger | `0.x` (pre-1.0) trigger |
+   | --- | --- | --- |
+   | `major` (`x.0.0`) | Breaking API, wire-header, config, CLI, or schema changes; removed user-facing capabilities | Reserved until committing to a stable `v1.0.0` contract |
+   | `minor` (`x.y.0`) | Backward-compatible new features, endpoints, packages, or capabilities | Breaking changes, core API/SDK/schema contract changes, new packages/modules, or milestone features |
+   | `patch` (`x.y.z`) | Bug fixes, refactors, performance, tests, docs, or build/CI maintenance | Bug fixes, UI restyles/polish, localized route/config tweaks, refactors, docs, or small incremental additions that keep core contracts intact |
+   | Initial release | Default to `v1.0.0` (committed stable contract) | Default to `v0.1.0` (first usable pre-1.0) |
 
-   Take the highest bump present. When borderline between `major` and `minor` (or `v0.1.0` vs `v1.0.0`), state the trade-off and recommend one.
+   Take the highest bump present. When borderline (`major` vs `minor`, `minor` vs `patch`, or `v0.1.0` vs `v1.0.0`), judge by actual API/SDK/schema impact, state the trade-off, and recommend one.
 
 2. Choose the tagging path:
    - **Direct tag on `verified SHA`**: When `manifest parity` already holds and no tracked `CHANGELOG.md` update is needed, tag the `verified SHA` directly. This works safely even when the local checkout is on another branch or has unrelated untracked files.
